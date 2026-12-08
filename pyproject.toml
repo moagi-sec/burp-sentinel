@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "burp-sentinel"
+version = "0.1.0"
+description = "Zero-dependency passive Burp Suite XML & HAR security triage CLI, OWASP WSTG reporter, surface diff engine, and Burp Pro BCheck/Bambda pack."
+readme = "README.md"
+license = { text = "MIT" }
+authors = [{ name = "Moagi Thusego Mokgatlhe" }]
+requires-python = ">=3.9"
+keywords = ["burp-suite", "appsec", "web-security", "api-security", "owasp-wstg", "sarif", "bchecks", "bambdas", "har"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Environment :: Console",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Information Technology",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: MacOS",
+  "Operating System :: POSIX :: Linux",
+  "Programming Language :: Python :: 3",
+  "Topic :: Security",
+]
+
+[project.urls]
+Homepage = "https://github.com/moagi-sec/burp-sentinel"
+Repository = "https://github.com/moagi-sec/burp-sentinel"
+Issues = "https://github.com/moagi-sec/burp-sentinel/issues"
+
+[project.scripts]
+burp-sentinel = "burp_sentinel.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]

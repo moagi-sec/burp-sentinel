@@ -1,0 +1,10 @@
+// Burp Suite Pro Bambda — Proxy HTTP History Filter
+// Purpose: Show state-changing authenticated API calls (POST, PUT, PATCH, DELETE) excluding static assets
+// Author: Moagi Thusego Mokgatlhe (@moagi-sec)
+
+var req = requestResponse.request();
+String method = req.method().toUpperCase();
+boolean isMutation = method.equals("POST") || method.equals("PUT") || method.equals("PATCH") || method.equals("DELETE");
+boolean hasAuth = req.hasHeader("Authorization") || req.hasHeader("Cookie") || req.hasHeader("X-API-Key");
+
+return isMutation && hasAuth && requestResponse.request().isInScope();

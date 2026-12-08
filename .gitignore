@@ -1,0 +1,12 @@
+*.burp
+*.har
+*.xml
+triage_out/
+demo_triage/
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+.DS_Store

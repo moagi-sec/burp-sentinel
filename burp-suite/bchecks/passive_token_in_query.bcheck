@@ -1,0 +1,15 @@
+metadata:
+    language: v2-beta
+    name: "Passive Credential in URL Query Audit"
+    description: "Passively flags requests passing bearer tokens, JWTs, or API keys inside URL query string parameters."
+    author: "Moagi Thusego Mokgatlhe (@moagi-sec)"
+    tags: "passive", "auth", "jwt", "owasp-wstg"
+
+given request then
+    if {base.request.url} matches "(?i)[?&](?:token|access_token|jwt|api_key|apikey|secret)=[^&]{8,}" then
+        report issue:
+            severity: medium
+            confidence: firm
+            detail: "A sensitive credential or bearer token parameter appears in the request URL query string, risking leakage via browser history, Referer headers, and proxy logs."
+            remediation: "Transmit authentication tokens in Authorization headers or Secure HttpOnly cookies instead of URL query parameters."
+    end if

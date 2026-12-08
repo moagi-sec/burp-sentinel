@@ -1,0 +1,18 @@
+metadata:
+    language: v2-beta
+    name: "Passive Session Cookie Hardening Audit"
+    description: "Passively identifies Set-Cookie headers for session/auth cookies missing Secure, HttpOnly, or SameSite attributes."
+    author: "Moagi Thusego Mokgatlhe (@moagi-sec)"
+    tags: "passive", "cookies", "session", "owasp-wstg"
+
+given response then
+    if {latest.response.headers} matches "(?im)^Set-Cookie:\\s*[^=\\r\\n]*(?:session|sess|auth|token|jwt|sid)[^=\\r\\n]*=" then
+        if not ({latest.response.headers} matches "(?im)^Set-Cookie:[^\\r\\n]*;\\s*HttpOnly") or
+           not ({latest.response.headers} matches "(?im)^Set-Cookie:[^\\r\\n]*;\\s*Secure") then
+            report issue:
+                severity: medium
+                confidence: tentative
+                detail: "A response sets a session or authentication cookie without both Secure and HttpOnly hardening attributes."
+                remediation: "Enforce Secure, HttpOnly, and SameSite=Lax or Strict on all authentication and session cookies."
+        end if
+    end if

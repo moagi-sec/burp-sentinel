@@ -1,0 +1,15 @@
+metadata:
+    language: v2-beta
+    name: "Passive Verbose Stack Trace & Error Leakage Audit"
+    description: "Passively detects raw Python, Java, PHP, ASP.NET, or SQL exception traces returned in HTTP responses."
+    author: "Moagi Thusego Mokgatlhe (@moagi-sec)"
+    tags: "passive", "error-handling", "info-disclosure", "owasp-wstg"
+
+given response then
+    if {latest.response.body} matches "(?i)(Traceback \\(most recent call last\\):|SQLSTATE\\[[0-9A-Z]+\\]|You have an error in your SQL syntax|Server Error in '/' Application|org\\.springframework\\.[A-Za-z0-9_.]+Exception)" then
+        report issue:
+            severity: medium
+            confidence: firm
+            detail: "The HTTP response contains verbose server exception or database error details that expose internal application architecture."
+            remediation: "Return sanitized, generic error messages to clients and record full stack traces strictly in server-side logs."
+    end if

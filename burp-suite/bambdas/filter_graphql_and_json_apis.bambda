@@ -1,0 +1,15 @@
+// Burp Suite Pro Bambda — Proxy HTTP History Filter
+// Purpose: Isolate GraphQL requests and JSON API endpoints in scope
+// Author: Moagi Thusego Mokgatlhe (@moagi-sec)
+
+var req = requestResponse.request();
+if (!req.isInScope()) {
+    return false;
+}
+
+String path = req.pathWithoutQuery().toLowerCase();
+String ct = req.headerValue("Content-Type");
+boolean isGraphql = path.contains("graphql") || (req.bodyToString().contains("operationName") && req.bodyToString().contains("query"));
+boolean isJsonApi = (ct != null && ct.toLowerCase().contains("application/json")) || path.startsWith("/api/");
+
+return isGraphql || isJsonApi;

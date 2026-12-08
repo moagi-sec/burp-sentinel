@@ -1,0 +1,22 @@
+// Burp Suite Pro Bambda — Proxy HTTP History Filter
+// Purpose: Highlight authenticated requests referencing numeric/UUID object IDs (IDOR/BOLA review candidates)
+// Author: Moagi Thusego Mokgatlhe (@moagi-sec)
+
+if (!requestResponse.hasResponse()) {
+    return false;
+}
+
+var req = requestResponse.request();
+boolean hasAuth = req.hasHeader("Authorization") || req.hasHeader("Cookie") || req.hasHeader("X-API-Key");
+if (!hasAuth) {
+    return false;
+}
+
+String path = req.pathWithoutQuery();
+String query = req.query();
+String lowerCombined = (path + "?" + query).toLowerCase();
+
+boolean hasNumericOrUuidInPath = path.matches(".*(/[0-9]{2,}(/|$)|/[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}(/|$)).*");
+boolean hasIdParam = lowerCombined.matches(".*[?&](user_id|account_id|org_id|tenant_id|order_id|invoice_id|profile_id|member_id|document_id|id)=.*");
+
+return hasNumericOrUuidInPath || hasIdParam;

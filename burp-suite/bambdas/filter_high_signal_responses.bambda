@@ -1,0 +1,15 @@
+// Burp Suite Pro Bambda — Proxy HTTP History Filter
+// Purpose: Surface 5xx server errors, CORS-with-credentials responses, and Set-Cookie responses in scope
+// Author: Moagi Thusego Mokgatlhe (@moagi-sec)
+
+if (!requestResponse.hasResponse() || !requestResponse.request().isInScope()) {
+    return false;
+}
+
+var resp = requestResponse.response();
+int status = resp.statusCode();
+boolean isServerError = status >= 500;
+boolean hasCorsCreds = resp.hasHeader("Access-Control-Allow-Credentials");
+boolean setsCookie = resp.hasHeader("Set-Cookie");
+
+return isServerError || hasCorsCreds || setsCookie;
